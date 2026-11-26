@@ -235,7 +235,7 @@
       q.sub ? h('p', { class: 'q-sub' }, rich(q.sub)) : null,
       q.options.map((o, i) => h('label', { class: 'opt' },
         h('input', { type: 'radio', name, id: name + '_' + (i + 1), value: String(i + 1), checked: draftOf(q.code) === String(i + 1), onchange: () => { card.classList.remove('missing'); setDraft(q.code, String(i + 1)); } }),
-        h('span', { text: o }))),
+        h('span', null, rich(o)))),
       q.note ? h('p', { class: 'q-note' }, rich(q.note)) : null);
     card.read = () => { const c = card.querySelector('input:checked'); return c ? [{ code: q.code, value: c.value }] : null; };
     return card;

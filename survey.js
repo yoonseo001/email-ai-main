@@ -4,7 +4,7 @@
 // To change any wording, edit this file only. "code" is the item code saved in the database; participants never see it.
 // ─────────────────────────────────────────────────────────────
 window.SURVEY = {
-  version: "survey-en-261126-main",
+  version: "survey-en-261127-main-b",
   lang: "en",
 
   title: "User Experience with AI-Assisted Email Writing",
@@ -181,10 +181,10 @@ window.SURVEY = {
     lead: "The following questions are about the email writing task you just completed. Please answer based on the AI feature you used in this study.",
     questions: [
       { code: "MC1", type: "single", text: "Which best describes what happened when you applied the AI suggestion?",
-        options: ["The AI **__replaced the existing draft__** with a revised version.", "The AI **__kept the existing draft__** unchanged and added new sentences after it.", "I am not sure."] },
+        options: ["The AI replaced the existing draft with a revised version.", "The AI kept the existing draft unchanged and added new sentences after it.", "I am not sure."] },
       { code: "MC2", type: "single", text: "Which information did the AI use to generate its suggestion?",
         sub: "Please answer based on what the AI used, not what you read yourself.",
-        options: ["The AI used **__only__** the current draft.", "The AI used the **__current draft__** and the **__two previous emails__**.", "I am not sure."] }
+        options: ["The AI used only the current draft.", "The AI used the current draft and the two previous emails.", "I am not sure."] }
     ]
   },
 

@@ -4,7 +4,7 @@
 // To change any wording, edit this file only. "code" is the item code saved in the database; participants never see it.
 // ─────────────────────────────────────────────────────────────
 window.SURVEY = {
-  version: "survey-en-261127-main-b",
+  version: "survey-en-261130-main-v4-mcfirst",
   lang: "en",
 
   title: "User Experience with AI-Assisted Email Writing",
@@ -58,7 +58,7 @@ window.SURVEY = {
       ["Review the draft on the writing screen, and then click the AI writing assistance button.", "Please imagine that you wrote this draft yourself."],
       "Read the AI suggestion shown in the body of the email, and then click the 'Apply and Edit' button. **You __must__ apply the AI suggestion once.**",
       "After applying it, feel free to edit or delete any part of the text to complete the email. You may also keep the AI-suggested content as it is.",
-      "If needed, you can use 'View AI Suggestion Again,' 'View Original Draft,' and 'View 2 Previous Emails Again.'",
+      "If needed, you can use 'View AI Suggestion Again,' 'View Original Draft,' and 'View Previous Emails Again.'",
       "When you have finished the email, click the 'Done' button."
     ],
     guideNotes: [

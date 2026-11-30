@@ -15,8 +15,8 @@
   const LEASE = KEY + ':lease';
   const app = document.getElementById('app');
   const LIKERT = S.likert.pages;
-  const STAGES = ['intro', ...S.screening.map((_, i) => 'sq' + (i + 1)), 'consent', 'task_intro', 'task', 'aq1', 'survey_intro',
-    ...LIKERT.map((_, i) => 's' + (i + 1)), 'mc', 'bq', 'dq', ...(BASE_MODE === 'pilot' ? ['pf'] : []), 'end'];
+  const STAGES = ['intro', ...S.screening.map((_, i) => 'sq' + (i + 1)), 'consent', 'task_intro', 'task', 'aq1', 'mc', 'survey_intro',
+    ...LIKERT.map((_, i) => 's' + (i + 1)), 'bq', 'dq', ...(BASE_MODE === 'pilot' ? ['pf'] : []), 'end'];
 
   let state = null, pageEnteredAt = Date.now(), finalRecord = null;
 

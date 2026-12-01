@@ -4,7 +4,7 @@
 // To change any wording, edit this file only. "code" is the item code saved in the database; participants never see it.
 // ─────────────────────────────────────────────────────────────
 window.SURVEY = {
-  version: "survey-en-261130-main-v4-mcfirst",
+  version: "survey-en-261202-v7",
   lang: "en",
 
   title: "User Experience with AI-Assisted Email Writing",
@@ -14,7 +14,7 @@ window.SURVEY = {
     "Hello,",
     "The Graduate School of Information at Yonsei University is conducting research on users' experiences with generative AI email writing assistance. The purpose of this study is to examine how users behave and how they evaluate an AI feature when using it to write an email.",
     "If you choose to participate, you will complete an email-writing task using an AI feature in a hypothetical scenario and then complete a survey about your experience. The email you write will not actually be sent.",
-    "The study takes approximately **15 minutes to complete.** You will receive {reward} through Prolific for completing the study. Participation is voluntary, and you may stop at any time.",
+    "The study takes approximately **{minutes} minutes to complete.** You will receive {reward} through Prolific for completing the study. Participation is voluntary, and you may stop at any time.",
     "This study includes attention checks. Please read each question carefully. Submissions that fail the attention checks may be rejected.",
     "If you have any questions about the study, please use the contact information below or send a message through Prolific.",
     "Thank you."
@@ -54,11 +54,9 @@ window.SURVEY = {
     guideHeading: "Task Instructions",
     // A step written as [text, note] shows the note in small text under the step
     guideSteps: [
-      "Read the task description and the two previous emails, and then click the 'Write Email' button.",
+      ["Review the task situation, and then click the 'Write Email' button.", "You can move on from the situation screen after 90 seconds."],
       ["Review the draft on the writing screen, and then click the AI writing assistance button.", "Please imagine that you wrote this draft yourself."],
-      "Read the AI suggestion shown in the body of the email, and then click the 'Apply and Edit' button. **You __must__ apply the AI suggestion once.**",
-      "After applying it, feel free to edit or delete any part of the text to complete the email. You may also keep the AI-suggested content as it is.",
-      "If needed, you can use 'View AI Suggestion Again,' 'View Original Draft,' and 'View Previous Emails Again.'",
+      "Read the AI suggestion shown in the body of the email, click the 'Apply and Edit' button, and then feel free to edit the text to complete the email. **You __must__ apply the AI suggestion once.**",
       "When you have finished the email, click the 'Done' button."
     ],
     guideNotes: [
@@ -181,9 +179,9 @@ window.SURVEY = {
     lead: "The following questions are about the email writing task you just completed. Please answer based on the AI feature you used in this study.",
     questions: [
       { code: "MC1", type: "single", text: "Which best describes what happened when you applied the AI suggestion?",
-        options: ["The AI replaced the existing draft with a revised version.", "The AI kept the existing draft unchanged and added new sentences after it.", "I am not sure."] },
-      { code: "MC2", type: "single", text: "Which information did the AI use to generate its suggestion?",
-        options: ["The AI used only the current draft.", "The AI used the current draft and the two previous emails.", "I am not sure."] }
+        options: ["The AI replaced the existing draft with a revised version.", "The AI kept the existing draft and added new sentences after it.", "I am not sure."] },
+      { code: "MC2", type: "single", text: "Which information was the AI allowed to access when generating its suggestion?",
+        options: ["Only the current draft", "The current draft and the two previous emails", "I am not sure"] }
     ]
   },
 

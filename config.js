@@ -8,8 +8,10 @@ window.STUDY_CONFIG = {
 
   MODE: "main",      // "pilot" = 파일럿, "main" = 본조사
   LANG: "en",
+  SHORT: false,         // true = 조작 확인용 짧은 버전 (동의 → 과업 → AQ1 → MC → 종료). 본조사는 false
+  MINUTES: "17",        // 안내문의 소요 시간(분)
 
-  REWARD: "$3.00",         // 안내문에 들어갈 보상 금액. 예: "£1.50"  (비워 두면 "[amount]"로 보임)
+  REWARD: "$3.40",         // 안내문에 들어갈 보상 금액. 예: "£1.50"  (비워 두면 "[amount]"로 보임)
 
   // Prolific에서 스터디를 만들 때 발급되는 주소. 비워 두면 Prolific으로 이동하지 않는다.
   PROLIFIC_COMPLETE_URL: "https://app.prolific.com/submissions/complete?cc=CY86Z58W",

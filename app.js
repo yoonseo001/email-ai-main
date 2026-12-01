@@ -15,7 +15,10 @@
   const LEASE = KEY + ':lease';
   const app = document.getElementById('app');
   const LIKERT = S.likert.pages;
-  const STAGES = ['intro', ...S.screening.map((_, i) => 'sq' + (i + 1)), 'consent', 'task_intro', 'task', 'aq1', 'mc', 'survey_intro',
+  const SHORT = !!CFG.SHORT;
+  const STAGES = SHORT
+    ? ['intro', ...S.screening.map((_, i) => 'sq' + (i + 1)), 'consent', 'task_intro', 'task', 'aq1', 'mc', 'end']
+    : ['intro', ...S.screening.map((_, i) => 'sq' + (i + 1)), 'consent', 'task_intro', 'task', 'aq1', 'mc', 'survey_intro',
     ...LIKERT.map((_, i) => 's' + (i + 1)), 'bq', 'dq', ...(BASE_MODE === 'pilot' ? ['pf'] : []), 'end'];
 
   let state = null, pageEnteredAt = Date.now(), finalRecord = null;
@@ -174,7 +177,7 @@
       try {
         const srv = await rpc('start_session', {
           mode: MODE, lang: CFG.LANG || 'ko', prolific_pid: PID, study_id: qs.get('STUDY_ID') || '', session_id: qs.get('SESSION_ID') || '',
-          stimulus_version: window.STIMULUS_VERSION, survey_version: S.version,
+          stimulus_version: window.STIMULUS_VERSION, survey_version: S.version + (SHORT ? '-short' : ''),
           client: { ua: navigator.userAgent, w: innerWidth, h: innerHeight, sw: screen.width, sh: screen.height, lang: navigator.language, tz: new Date().getTimezoneOffset() }
         });
         state = newState(srv);
@@ -250,7 +253,7 @@
   const VIEWS = {
     intro() {
       const bar = actions(U.start, () => submit('intro', [], nextOf('intro'), bar));
-      app.append(h('div', { class: 'card head' }, h('h1', { text: S.title }), paras(S.intro.map(t => t.replace('{reward}', CFG.REWARD || '[amount]'))), h('p', { class: 'contact', text: S.contact })), bar.el);
+      app.append(h('div', { class: 'card head' }, h('h1', { text: S.title }), paras(S.intro.map(t => t.replace('{reward}', CFG.REWARD || '[amount]').replace('{minutes}', CFG.MINUTES || '15'))), h('p', { class: 'contact', text: S.contact })), bar.el);
     },
 
     consent() {
